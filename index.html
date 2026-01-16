@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>miniProj#4</title>
+<style>
+header{
+background-color:blue;
+color:white;
+margin-top:0;
+}
+body{
+margin:0;
+padding:0;
+background-image:url(https://thumbs.dreamstime.com/b/crowd-people-cheering-cheer-hands-up-applause-audience-spectators-theater-cheerful-mob-fans-applauding-clapping-party-concert-115323141.jpg);
+background-repeat:no-repeat;
+background-size:cover;
+color:lime;
+}
+</style>
+</head>
+<body>
+<center>
+<header>
+<h1>Guess the Number Game!</h1>
+</header>
+<br>
+<h2>Guess a number btetween 1 and 10:</h2>
+<br>
+<input type="number" id="guess" min="1" max="10" required>
+<button onclick="numberGenerator()">Submit Guess</button>
+<p id="result"></p>
+</center>
+<script>
+let randomNum = Math.floor(Math.random() * 10) + 1;
+function numberGenerator(){
+let user = document.getElementById("guess").value;
+let message = document.getElementById("result");
+if(!user){
+message.textContent = "Please Enter A Number From 1-10";
+message.style.color="red";
+}else if(user == randomNum){
+message.textContent = "Correct, You Guessed The Number!";
+message.style.color = "green";
+} else if(user < randomNum){
+message.textContent = "The Number You Guessed Is Too Low! Try Again!";
+message.style.color = "orange";
+}else{
+message.textContent = "The Number You Guessed Is Too Low!";
+message.textContent.style.color = "orange";
+}
+}
+</script>
+</body>
+</html>
